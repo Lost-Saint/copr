@@ -2,7 +2,7 @@
 
 Name:           pdfcraft
 Version:        0.22.0
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Native PDF workbench
 
 License:        (MIT OR Apache-2.0) AND OFL-1.1 AND CC-BY-SA-4.0
@@ -58,6 +58,8 @@ mv %{buildroot}%{_docdir}/%{name}/LICENSE-APACHE \
     %{buildroot}%{_licensedir}/%{name}/
 mv %{buildroot}%{_docdir}/%{name}/LICENSE-MIT \
     %{buildroot}%{_licensedir}/%{name}/
+mv %{buildroot}%{_docdir}/%{name}/licenses \
+    %{buildroot}%{_licensedir}/%{name}/third-party
 mv %{buildroot}%{_datadir}/%{name}/models/ATTRIBUTION.txt \
     %{buildroot}%{_licensedir}/%{name}/
 mv %{buildroot}%{_datadir}/%{name}/models/*.LICENCE.txt \
@@ -75,12 +77,14 @@ appstreamcli validate --no-net \
 %files
 %license %{_licensedir}/%{name}/LICENSE-APACHE
 %license %{_licensedir}/%{name}/LICENSE-MIT
+%license %{_licensedir}/%{name}/third-party
 %license %{_licensedir}/%{name}/ATTRIBUTION.txt
 %license %{_licensedir}/%{name}/*.LICENCE.txt
 %if %{with_font_licenses}
 %license %{_licensedir}/%{name}/OFL-*.txt
 %endif
 %doc %{_docdir}/%{name}/README.md
+%doc %{_docdir}/%{name}/ATTRIBUTION.md
 %if %{with_notice}
 %doc %{_docdir}/%{name}/NOTICE
 %endif
