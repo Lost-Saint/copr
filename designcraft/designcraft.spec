@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           designcraft
-Version:        0.21.1
+Version:        0.22.0
 Release:        1%{?dist}
 Summary:        Native page layout and publishing app
 
