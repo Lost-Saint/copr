@@ -1,8 +1,8 @@
 %global debug_package %{nil}
 
 Name:           pdfcraft
-Version:        0.22.0
-Release:        2%{?dist}
+Version:        0.23.0
+Release:        1%{?dist}
 Summary:        Native PDF workbench
 
 License:        (MIT OR Apache-2.0) AND OFL-1.1 AND CC-BY-SA-4.0
