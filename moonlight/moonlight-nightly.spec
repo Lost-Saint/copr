@@ -1,17 +1,30 @@
-%global commit 49bf1e80da945fc95547d8d64b40d54cbb2f3cb3
+# Pins are refreshed by scripts/update-moonlight-git.sh.
+%global commit 990229fbb8bd31348adb773c1a3f0a624145cb1d
+%global git_date 20261130T054400Z
+%global base_version 6.2.0
+# Submodules, recursively: GitHub archives don't include them.
+%global common_c_commit ff760406382ab819c1d371e954ac6a3de4f9984a
+%global enet_commit dc2b340ad5014bdda041b331a118410569475e04
+%global nanors_commit a9b1636f9c98dbfdd0daeaf6982ccd24d1c30f29
+%global qmdnsengine_commit 920c097ffa742e2968290f15d4dde6693aec02e5
+%global gamecontrollerdb_commit 8d9fefd7b810f2541f78cc7a8ccbd185bc84c7a5
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global git_date 20260918T041400Z
-%global tag v6.1.0
-%global clean_tag %(echo %{tag} | sed 's/^v//')
 
 Name:           moonlight-nightly
-Version:        %{clean_tag}^%{git_date}.g%{shortcommit}
-Release:        2%{?dist}
+Version:        %{base_version}^%{git_date}.g%{shortcommit}
+Release:        %autorelease
 Summary:        Nightly Moonlight game-streaming client
 
 License:        GPL-3.0-or-later
 URL:            https://github.com/moonlight-stream/moonlight-qt
-Source0:        %{name}-%{commit}.tar.gz
+Source0:        %{url}/archive/%{commit}/moonlight-qt-%{commit}.tar.gz
+Source1:        https://github.com/moonlight-stream/moonlight-common-c/archive/%{common_c_commit}/moonlight-common-c-%{common_c_commit}.tar.gz
+Source2:        https://github.com/cgutman/enet/archive/%{enet_commit}/enet-%{enet_commit}.tar.gz
+Source3:        https://github.com/sleepybishop/nanors/archive/%{nanors_commit}/nanors-%{nanors_commit}.tar.gz
+Source4:        https://github.com/cgutman/qmdnsengine/archive/%{qmdnsengine_commit}/qmdnsengine-%{qmdnsengine_commit}.tar.gz
+Source5:        https://github.com/gabomdq/SDL_GameControllerDB/archive/%{gamecontrollerdb_commit}/SDL_GameControllerDB-%{gamecontrollerdb_commit}.tar.gz
+
+ExclusiveArch:  x86_64 aarch64
 
 BuildRequires:  appstream
 BuildRequires:  desktop-file-utils
@@ -44,7 +57,7 @@ BuildRequires:  pkgconfig(x11)
 Requires:       qt6-qtdeclarative
 
 # Both packages install /usr/bin/moonlight.
-Conflicts:       moonlight
+Conflicts:      moonlight
 
 %description
 Moonlight is an open-source game-streaming client for Sunshine and NVIDIA
@@ -52,7 +65,14 @@ GameStream hosts. This package tracks the upstream master branch and is built
 entirely from source, including its pinned Git submodules.
 
 %prep
-%autosetup -n %{name}-%{commit}
+%setup -q -n moonlight-qt-%{commit}
+# Unpack each submodule archive into its path (parents before children).
+unpack() { mkdir -p "$2" && tar -xzf "$1" --strip-components=1 -C "$2"; }
+unpack %{SOURCE1} moonlight-common-c/moonlight-common-c
+unpack %{SOURCE2} moonlight-common-c/moonlight-common-c/enet
+unpack %{SOURCE3} moonlight-common-c/moonlight-common-c/nanors
+unpack %{SOURCE4} qmdnsengine/qmdnsengine
+unpack %{SOURCE5} app/SDL_GameControllerDB
 
 %build
 qmake6 \
@@ -85,8 +105,4 @@ appstreamcli validate --no-net \
 %{_datadir}/metainfo/com.moonlight_stream.Moonlight.appdata.xml
 
 %changelog
-* Fri Sep 18 2026 Moonlight COPR <noreply@copr.invalid> - 6.1.0^20260918T041400Z.g49bf1e8-2
-- Nightly snapshot.
-- Use upstream qmake install targets with Fedora paths.
-- Validate installed desktop and AppStream metadata from the buildroot.
-- Explicitly require Qt QML runtime modules needed by embedded QML.
+%autochangelog

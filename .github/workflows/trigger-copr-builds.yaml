@@ -261,7 +261,8 @@ jobs:
               --name "${PACKAGE}" \
               "${SCM_ARGS[@]}" \
               "${COPR_OWNER}/${COPR_PROJECT}"
-          elif [ "${SOURCE_BUILD_METHOD}" = "make_srpm" ]; then
+          else
+            # Keep Copr's SCM settings in sync with the spec's current location.
             copr-cli edit-package-scm \
               --name "${PACKAGE}" \
               "${SCM_ARGS[@]}" \

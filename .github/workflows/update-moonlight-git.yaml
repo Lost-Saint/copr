@@ -1,0 +1,44 @@
+---
+name: update moonlight git snapshot
+on:
+  schedule:
+    - cron: "29 7 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: update-moonlight-git
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Update Moonlight snapshot
+        id: update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          scripts/update-moonlight-git.sh
+
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git diff --check
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Commit and build
+        if: steps.update.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add moonlight/moonlight-nightly.spec
+          git commit -m "chore(moonlight): update git snapshot"
+          git push
+          gh workflow run trigger-copr-builds.yaml --ref main \
+            -f spec_file=moonlight/moonlight-nightly.spec

@@ -1,46 +1,23 @@
-# Moonlight nightly COPR package
+# Moonlight nightly
 
-This is a source-only Fedora RPM package for the `master` branch of
-[moonlight-stream/moonlight-qt](https://github.com/moonlight-stream/moonlight-qt).
+Builds the `master` branch of
+[moonlight-stream/moonlight-qt](https://github.com/moonlight-stream/moonlight-qt)
+from source, published to the `myriad-sun/lazarus` COPR. It conflicts with
+Fedora's `moonlight` package, since both install `/usr/bin/moonlight`.
 
-`make-source.sh` clones the source recursively, preserving the four upstream
-submodules, and produces two files in the output directory:
+GitHub archives leave out Git submodules, so `moonlight-nightly.spec` pins the
+upstream commit and each submodule commit (recursively) as separate sources,
+and `%prep` unpacks them into place.
 
-- `moonlight-nightly.spec`
-- `moonlight-nightly-<commit>.tar.gz`
+## Updates
 
-The generated spec builds the release target with Qt 6/qmake and installs only:
+The `update moonlight git snapshot` workflow runs daily. It runs
+`scripts/update-moonlight-git.sh`, which looks up the latest `master` commit and
+the submodule commits it points at, and commits the spec when they change. That
+commit then triggers the COPR build.
 
-- `/usr/bin/moonlight`
-- `/usr/share/applications/com.moonlight_stream.Moonlight.desktop`
-- `/usr/share/icons/hicolor/scalable/apps/moonlight.svg`
-- `/usr/share/metainfo/com.moonlight_stream.Moonlight.appdata.xml`
-- License and README documentation through RPM metadata
-
-No cache-update scriptlets are included; Fedora file triggers handle desktop,
-icon, and AppStream cache updates.
-
-## Generate a nightly source bundle
+To update by hand:
 
 ```bash
-cd /copr/moonlight
-./make-source.sh ./out
+scripts/update-moonlight-git.sh   # needs gh and jq
 ```
-
-The generated source archive includes pinned submodule contents, so the RPM
-build itself does not access the network.
-
-## Build locally, then submit the SRPM to COPR
-
-```bash
-mkdir -p ~/rpmbuild/{SOURCES,SPECS}
-cp out/moonlight-nightly-*.tar.gz ~/rpmbuild/SOURCES/
-cp out/moonlight-nightly.spec ~/rpmbuild/SPECS/
-rpmbuild -bs ~/rpmbuild/SPECS/moonlight-nightly.spec
-copr-cli build <owner>/<project> ~/rpmbuild/SRPMS/moonlight-nightly-*.src.rpm
-```
-
-The COPR buildroot must make the listed `pkgconfig(libav*)` capabilities
-available. Moonlight upstream explicitly notes that Fedora builds need RPM
-Fusion for `ffmpeg-devel`; enable the appropriate additional repository for
-your COPR project before building.
