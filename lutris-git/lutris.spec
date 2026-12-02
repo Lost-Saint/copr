@@ -91,10 +91,15 @@ appstream-util validate-relax --nonet %{buildroot}/%{_datadir}/metainfo/net.%{na
 desktop-file-install --dir=%{buildroot}%{_datadir}/applications share/applications/net.%{name}.Lutris.desktop
 
 %check
+# Upstream's TestPinnedGeProton mocks a '<tag>-x86_64' compat tool folder, but lutris
+# looks up '<tag>-<host arch>', so the test can only pass on x86_64.
+%ifnarch x86_64
+%global arch_test_skips and not test_installed_release_needs_no_install
+%endif
 # Python tests: Disabled because either they are querying hardware (Don't work in mock) or they're
 # trying to spawn processes, which is also blocked.
 # Upstream uses nose2 with file pattern _test_*.py; override pytest's default to match.
-%pytest --override-ini='python_files=_test_*.py' --ignore=tests/_test_dialogs.py --ignore=tests/_test_installer.py --ignore=tests/_test_api.py --ignore=tests/nose2_plugins -k "not GetNvidiaDriverInfo and not GetNvidiaGpuInfo and not import_module and not options"
+%pytest --override-ini='python_files=_test_*.py' --ignore=tests/_test_dialogs.py --ignore=tests/_test_installer.py --ignore=tests/_test_api.py --ignore=tests/nose2_plugins -k "not GetNvidiaDriverInfo and not GetNvidiaGpuInfo and not import_module and not options %{?arch_test_skips}"
 
 %files -f %{pyproject_files}
 %{_bindir}/%{name}
