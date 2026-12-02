@@ -4,7 +4,7 @@
 
 Name:               zen-browser
 Version:            1.26b
-Release:        1%{?dist}
+Release:            1%{?dist}
 Summary:            Zen Browser
 
 
