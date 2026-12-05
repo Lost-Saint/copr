@@ -13,7 +13,7 @@
 
 Name:           eden
 Version:        0.2.1
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Nintendo Switch emulator/debugger (Eden)
 License:        GPL-3.0-or-later
 URL:            https://eden-emu.dev
@@ -102,6 +102,11 @@ Eden is an experimental open-source emulator for the Nintendo Switch, built with
     -DCMAKE_C_FLAGS="%{build_cflags} %{pgo_flags}" \
     -DCMAKE_CXX_FLAGS="%{build_cxxflags} %{pgo_flags}" \
     -Wno-dev
+
+# cpp-httplib 0.37.0 must preserve the const subject name returned by OpenSSL.
+# CPM downloads the bundled header during CMake configuration.
+sed -i 's/X509_NAME \*name = X509_get_subject_name(cert);/const X509_NAME *name = X509_get_subject_name(cert);/' \
+    .cache/cpm/httplib/0.37.0/httplib.h
 
 %cmake_build
 
