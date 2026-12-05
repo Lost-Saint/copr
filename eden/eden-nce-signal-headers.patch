@@ -1,0 +1,19 @@
+diff --git a/src/core/arm/nce/arm_nce_asm_definitions.h b/src/core/arm/nce/arm_nce_asm_definitions.h
+--- a/src/core/arm/nce/arm_nce_asm_definitions.h
++++ b/src/core/arm/nce/arm_nce_asm_definitions.h
+@@ -3,10 +3,13 @@
+ 
+ #pragma once
+ 
+-#define __ASSEMBLY__
+-
++#ifdef __ASSEMBLER__
+ #include <asm-generic/signal.h>
+ #include <asm-generic/unistd.h>
++#else
++#include <signal.h>
++#include <sys/syscall.h>
++#endif
+ 
+ #define ReturnToRunCodeByExceptionLevelChangeSignal SIGUSR2
+ #define BreakFromRunCodeSignal SIGURG

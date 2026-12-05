@@ -13,13 +13,16 @@
 
 Name:           eden
 Version:        0.2.1
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Nintendo Switch emulator/debugger (Eden)
 License:        GPL-3.0-or-later
 URL:            https://eden-emu.dev
 
 Source0:        https://git.eden-emu.dev/eden-emu/eden/archive/v%{version}.tar.gz
 Source1:        https://github.com/Eden-CI/PGO/releases/download/v020525/eden.profdata
+Patch0:         eden-nce-signal-headers.patch
+# Local OpenSSL compatibility fix for bundled cpp-httplib; not submitted upstream.
+Patch1:         eden-httplib-openssl-const.patch
 
 %global pgo_flags -fprofile-use=%{SOURCE1} -Wno-backend-plugin -Wno-profile-instr-unprofiled -Wno-profile-instr-out-of-date
 
@@ -77,7 +80,7 @@ Recommends:     xorg-x11-server-Xwayland
 Eden is an experimental open-source emulator for the Nintendo Switch, built with performance and stability in mind. It is written in C++ with cross-platform support for Windows, Linux, FreeBSD, Solaris, OpenBSD, and Android.
 
 %prep
-%autosetup -n eden
+%autosetup -n eden -p1
 
 %build
 # Fedora's compiler flags already enable LTO; upstream's IPO check fails with them.
@@ -102,11 +105,6 @@ Eden is an experimental open-source emulator for the Nintendo Switch, built with
     -DCMAKE_C_FLAGS="%{build_cflags} %{pgo_flags}" \
     -DCMAKE_CXX_FLAGS="%{build_cxxflags} %{pgo_flags}" \
     -Wno-dev
-
-# cpp-httplib 0.37.0 must preserve the const subject name returned by OpenSSL.
-# CPM downloads the bundled header during CMake configuration.
-sed -i 's/X509_NAME \*name = X509_get_subject_name(cert);/const X509_NAME *name = X509_get_subject_name(cert);/' \
-    .cache/cpm/httplib/0.37.0/httplib.h
 
 %cmake_build
 

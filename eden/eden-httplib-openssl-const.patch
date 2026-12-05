@@ -1,0 +1,32 @@
+Subject: [PATCH] Apply the cpp-httplib OpenSSL const fix through CPM
+
+Preserve the const subject name returned by OpenSSL. Register the dependency
+patch with CPM so it is applied when cpp-httplib is fetched.
+Upstream-Status: Not submitted
+
+--- a/externals/cpmfile.json
++++ b/externals/cpmfile.json
+@@ -33,7 +33,8 @@
+         "find_args": "MODULE GLOBAL",
+         "patches": [
+             "0001-mingw.patch",
+-            "0002-fix-zstd.patch"
++            "0002-fix-zstd.patch",
++            "0003-openssl-const.patch"
+         ],
+         "options": [
+             "HTTPLIB_REQUIRE_OPENSSL ON",
+--- /dev/null
++++ b/.patch/httplib/0003-openssl-const.patch
+@@ -0,0 +1,11 @@
++--- a/httplib.h
+++++ b/httplib.h
++@@ -16157,7 +16157,7 @@
++   X509 *cert = nullptr;
++   while ((cert = PEM_read_bio_X509(bio, nullptr, nullptr, nullptr)) !=
++          nullptr) {
++-    X509_NAME *name = X509_get_subject_name(cert);
+++    const X509_NAME *name = X509_get_subject_name(cert);
++     if (name) { sk_X509_NAME_push(ca_list, X509_NAME_dup(name)); }
++     X509_free(cert);
++   }
