@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           photocraft
-Version:        0.23.1
+Version:        0.24.1
 Release:        1%{?dist}
 Summary:        Native raster image editor
 
