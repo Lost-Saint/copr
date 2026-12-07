@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           vectorcraft
-Version:        0.25.2
+Version:        0.25.3
 Release:        1%{?dist}
 Summary:        Native vector illustration app
 
