@@ -6,7 +6,7 @@ Quick reference for the `myriad-sun/lazarus` COPR repository.
 
 - COPR project: <https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/>
 - Current published chroots: Fedora 43–45 and Rawhide
-- CI/build target config in this repo: Fedora 43–45
+- CI/build target config in this repo: Fedora 43–45 and Rawhide
 
 ## Install
 

@@ -15,7 +15,7 @@ on:
         type: string
       # checkov:skip=CKV_GHA_7:arg passed to env and validated before use
       fedora_versions:
-        description: "Optional Fedora versions to build, space or comma separated"
+        description: "Optional Fedora versions or rawhide, space or comma separated"
         required: false
         type: string
 permissions: {}
@@ -63,7 +63,7 @@ jobs:
             exit 1
           fi
           for MANUAL_FEDORA_VERSION in ${MANUAL_FEDORA_VERSIONS}; do
-            if ! [[ "$MANUAL_FEDORA_VERSION" =~ ^[0-9]+$ ]]; then
+            if ! [[ "$MANUAL_FEDORA_VERSION" =~ ^([0-9]+|rawhide)$ ]]; then
               echo "::error::Invalid Fedora version: ${MANUAL_FEDORA_VERSION}"
               exit 1
             fi
@@ -152,7 +152,7 @@ jobs:
 
             CHROOTS=""
             for FEDORA_VERSION in $FEDORA_BUILD_VERSIONS; do
-              if ! [[ "$FEDORA_VERSION" =~ ^[0-9]+$ ]]; then
+              if ! [[ "$FEDORA_VERSION" =~ ^([0-9]+|rawhide)$ ]]; then
                 echo "::error::Invalid Fedora version: ${FEDORA_VERSION}"
                 exit 1
               fi
@@ -244,7 +244,7 @@ jobs:
           set -euo pipefail
           SOURCE_BUILD_METHOD=rpkg
           case "${PACKAGE}" in
-            designcraft|effectcraft|filmcraft|lightcraft|pdfcraft|photocraft|vectorcraft)
+            designcraft|effectcraft|filmcraft|lightcraft|pdfcraft|photocraft|vectorcraft|wordcraft)
               SOURCE_BUILD_METHOD=make_srpm
               ;;
           esac

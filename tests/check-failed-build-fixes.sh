@@ -7,7 +7,7 @@ printf '%s\n' "$helium_sources" | grep -q 'Source1:.*arm64_linux.tar.xz'
 printf '%s\n' "$helium_sources" | grep -q 'Source2:.*net.imput.helium.metainfo.xml'
 
 test "$(jq -r '.spec_overrides["easyeffects/easyeffects.spec"] | join(" ")' \
-    .github/spec-build-targets.json)" = "44 45"
+    .github/spec-build-targets.json)" = "44 45 rawhide"
 
 # Ghostty must use Fedora's font stack consistently and stage its install
 # outside %%{buildroot}; otherwise GTK can resolve symbols into bundled copies

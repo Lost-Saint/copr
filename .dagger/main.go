@@ -34,8 +34,8 @@ func shC(cmd string) []string {
 // validateInputs checks fedoraVersion and specFile for known-bad values
 // before they are interpolated into container commands.
 func validateInputs(fedoraVersion, specFile string) error {
-	if fedoraVersion == "" || strings.Trim(fedoraVersion, "0123456789") != "" {
-		return fmt.Errorf("unsupported Fedora version %q: must be numeric", fedoraVersion)
+	if fedoraVersion != "rawhide" && (fedoraVersion == "" || strings.Trim(fedoraVersion, "0123456789") != "") {
+		return fmt.Errorf("unsupported Fedora version %q: must be numeric or rawhide", fedoraVersion)
 	}
 	if strings.ContainsAny(specFile, invalidPathChars) {
 		return fmt.Errorf("specFile path %q contains invalid characters", specFile)

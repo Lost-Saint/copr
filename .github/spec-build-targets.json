@@ -1,9 +1,9 @@
 {
-  "default_fedora_versions": ["43", "44", "45"],
+  "default_fedora_versions": ["43", "44", "45", "rawhide"],
   "spec_overrides": {
-    "ghostty/ghostty.spec": ["44", "45"],
-    "eden/eden.spec": ["44", "45"],
-    "easyeffects/easyeffects.spec": ["44", "45"]
+    "ghostty/ghostty.spec": ["44", "45", "rawhide"],
+    "eden/eden.spec": ["44", "45", "rawhide"],
+    "easyeffects/easyeffects.spec": ["44", "45", "rawhide"]
   },
   "extra_copr_repos": {
     "ghostty/ghostty.spec": ["myriad-sun/ghostty"]

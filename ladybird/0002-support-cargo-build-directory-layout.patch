@@ -1,0 +1,18 @@
+Subject: [PATCH] Find Rust FFI headers in both Cargo output layouts
+
+Upstream-Status: Not submitted
+
+--- a/Meta/CMake/sync_rust_ffi_header.cmake
++++ b/Meta/CMake/sync_rust_ffi_header.cmake
+@@ -12,7 +12,10 @@
+     return()
+ endif()
+ 
+-file(GLOB root_output_files "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}-*/root-output")
++# Cargo supports both the original crate-hash layout and the newer crate/hash/run layout.
++file(GLOB root_output_files
++    "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}-*/root-output"
++    "${CARGO_BUILD_SCRIPT_DIR}/${CRATE_NAME}/*/run/root-output")
+ 
+ set(latest_source_header "")
+ set(latest_root_output_timestamp "")

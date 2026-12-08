@@ -12,13 +12,15 @@
 
 Name:           ladybird
 Version:        0^%{snapshot_date}git%{shortcommit}
-Release:        %autorelease
+Release:        %autorelease -b 4
 Summary:        Truly independent web browser and engine
 
 License:        BSD-2-Clause
 URL:            https://ladybird.org
 Source0:        https://github.com/LadybirdBrowser/ladybird/archive/%{commit}/%{name}-%{shortcommit}.tar.gz
 Patch0:         0001-fix-source-archive-build.patch
+# Local Cargo compatibility fix; not submitted upstream.
+Patch1:         0002-support-cargo-build-directory-layout.patch
 
 ExclusiveArch:  x86_64 aarch64
 
@@ -31,6 +33,7 @@ ExclusiveArch:  x86_64 aarch64
 BuildRequires:  cmake >= 3.30
 BuildRequires:  ninja-build
 BuildRequires:  gcc-c++ >= 14
+BuildRequires:  lld
 BuildRequires:  make
 
 BuildRequires:  python3
@@ -119,6 +122,7 @@ PY
     -DBUILD_SHARED_LIBS=OFF \
     -DBUILD_TESTING=OFF \
     -DCMAKE_BUILD_TYPE=Release \
+    -DLAGOM_USE_LINKER=lld \
     -DLADYBIRD_GUI_FRAMEWORK=Qt \
     -DENABLE_INSTALL_FREEDESKTOP_FILES=ON \
     -DENABLE_LTO_FOR_RELEASE=OFF
