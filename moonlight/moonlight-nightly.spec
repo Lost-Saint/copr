@@ -1,11 +1,11 @@
 # Pins are refreshed by scripts/update-moonlight-git.sh.
-%global commit 3311ef3b425c402994c8332787a3fbc399ad0ae4
-%global git_date 20261206T185828Z
+%global commit cd84021db2e90466214fe25859ccdaca91dafc58
+%global git_date 20261209T070919Z
 %global base_version 6.2.0
 # Submodules, recursively: GitHub archives don't include them.
-%global common_c_commit ff760406382ab819c1d371e954ac6a3de4f9984a
+%global common_c_commit 81cdfa05e980a706c86f153889ac557eff8be814
 %global enet_commit dc2b340ad5014bdda041b331a118410569475e04
-%global nanors_commit a9b1636f9c98dbfdd0daeaf6982ccd24d1c30f29
+%global nanors_commit 5438d0e7a3740edd3986b3d844a0988113bfa228
 %global qmdnsengine_commit 920c097ffa742e2968290f15d4dde6693aec02e5
 %global gamecontrollerdb_commit 8d9fefd7b810f2541f78cc7a8ccbd185bc84c7a5
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
