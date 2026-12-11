@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           helium
-Version:        0.22.7.1
+Version:        0.23.1.1
 Release:        1%{?dist}
 Summary:        Private, fast, and honest web browser
 
