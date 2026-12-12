@@ -1,6 +1,6 @@
 Name:           easyeffects
 Version:        8.3.3
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Audio effects and filters for PipeWire applications
 
 License:        GPL-3.0-or-later
