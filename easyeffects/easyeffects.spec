@@ -96,6 +96,8 @@ Suggests:       lv2-mdala-plugins
 Suggests:       lsp-plugins-lv2
 Suggests:       lv2-zam-plugins
 
+# Rebuild whenever Qt bumps: the binary requires the exact Qt private API
+# (libQt6Qml.so.6(Qt_6.x_PRIVATE_API)), so a stale build blocks dnf upgrades.
 # QtWebEngine limits supported architectures
 ExclusiveArch:  %{qt6_qtwebengine_arches}
 
