@@ -18,9 +18,8 @@ Source0:        %{url}/archive/%{commit}.tar.gz
 BuildRequires:  desktop-file-utils
 BuildRequires:  python3-devel
 Requires:       cabextract
-Requires:       gtk3, psmisc, xorg-x11-server-Xephyr, xrandr
+Requires:       gtk4, psmisc, xrandr
 Requires:       hicolor-icon-theme
-Requires:       gnome-desktop3
 Requires:       python3-distro
 Requires:       python3-cairo
 Requires:       python3-certifi
@@ -29,8 +28,8 @@ Requires:       python3-certifi
 BuildRequires:  python3dist(pytest)
 BuildRequires:  7zip
 BuildRequires:  gobject-introspection
-BuildRequires:  gtk3-devel
-BuildRequires:  webkit2gtk4.1-devel
+BuildRequires:  gtk4
+BuildRequires:  webkitgtk6.0
 BuildRequires:  python3-cairo-devel
 BuildRequires:  python3-certifi
 
@@ -52,7 +51,7 @@ Requires:       vulkan-loader
 Requires:       mesa-libGL
 Requires:       glx-utils
 Requires:       gvfs
-Requires:       webkit2gtk4.1
+Requires:       webkitgtk6.0
 Recommends: 	p7zip, curl
 Recommends:	    fluid-soundfont-gs
 Recommends:     wine-core
