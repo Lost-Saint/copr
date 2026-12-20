@@ -1,16 +1,4 @@
-%global real_name prismlauncher
-%global nice_name PrismLauncher
 %global appid org.prismlauncher.PrismLauncher
-
-# Change this variables if you want to use custom keys
-# Leave blank if you want to build Prism Launcher without MSA id or curseforge api key
-%define msa_id default
-%define curseforge_key default
-
-%global qt_version 6
-%global min_qt_version 6
-
-%global build_platform terra
 
 Name:             prismlauncher
 Version:          12.0.0
@@ -19,30 +7,24 @@ Summary:          Minecraft launcher with ability to manage multiple instances
 # see COPYING.md for more information
 # each file in the source also contains a SPDX-License-Identifier header that declares its license
 License:          GPL-3.0-only AND Apache-2.0 AND LGPL-3.0-only AND GPL-3.0-or-later AND GPL-2.0-or-later AND ISC AND OFL-1.1 AND LGPL-2.1-only AND MIT AND BSD-2-Clause-FreeBSD AND BSD-3-Clause AND LGPL-3.0-or-later
-Group:            Amusements/Games
 URL:              https://prismlauncher.org/
-Source0:          https://github.com/PrismLauncher/PrismLauncher/releases/download/%{version}/%{real_name}-%{version}.tar.gz
+Source0:          https://github.com/PrismLauncher/PrismLauncher/releases/download/%{version}/%{name}-%{version}.tar.gz
 
-BuildRequires:    cmake >= 3.15
+BuildRequires:    cmake >= 3.25
 BuildRequires:    extra-cmake-modules
 BuildRequires:    gcc-c++
-# JDKs less than the most recent release & LTS are no longer in the default
-# Fedora repositories
-# Make sure you have Adoptium's repositories enabled
-# https://fedoraproject.org/wiki/Changes/ThirdPartyLegacyJdks
-# https://adoptium.net/installation/linux/#_centosrhelfedora_instructions
-BuildRequires:    temurin-17-jdk
-BuildRequires:    anda-srpm-macros
+BuildRequires:    java-25-openjdk-devel
 BuildRequires:    desktop-file-utils
 BuildRequires:    libappstream-glib
-BuildRequires:    cmake(Qt%{qt_version}Concurrent) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Core) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Gui) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Network) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Test) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Widgets) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}Xml) >= %{min_qt_version}
-BuildRequires:    cmake(Qt%{qt_version}NetworkAuth) >= %{min_qt_version}
+BuildRequires:    cmake(Qt6Concurrent) >= 6.8
+BuildRequires:    cmake(Qt6Core) >= 6.8
+BuildRequires:    cmake(Qt6OpenGL) >= 6.8
+BuildRequires:    cmake(Qt6Gui) >= 6.8
+BuildRequires:    cmake(Qt6Network) >= 6.8
+BuildRequires:    cmake(Qt6Test) >= 6.8
+BuildRequires:    cmake(Qt6Widgets) >= 6.8
+BuildRequires:    cmake(Qt6Xml) >= 6.8
+BuildRequires:    cmake(Qt6NetworkAuth) >= 6.8
 BuildRequires:    tomlplusplus-devel
 BuildRequires:    vulkan-headers
 BuildRequires:    pkgconfig(libqrencode)
@@ -53,11 +35,8 @@ BuildRequires:    pkgconfig(libcmark)
 BuildRequires:    pkgconfig(scdoc)
 BuildRequires:    pkgconfig(zlib)
 
-Requires(post):   desktop-file-utils
-Requires(postun): desktop-file-utils
-
-Requires:         qt%{qt_version}-qtimageformats
-Requires:         qt%{qt_version}-qtsvg
+Requires:         qt6-qtimageformats
+Requires:         qt6-qtsvg
 Requires:         javapackages-filesystem
 Recommends:       java-25-openjdk
 
@@ -69,66 +48,51 @@ Recommends:       flite
 # Prism supports enabling gamemode
 Suggests:         gamemode
 
-Obsoletes:        %{real_name}-qt5-nightly <= 9.4
+Obsoletes:        %{name}-qt5-nightly <= 9.4
 
 %description
 A custom launcher for Minecraft that allows you to easily manage
 multiple installations of Minecraft at once (Fork of MultiMC)
 
-
 %prep
 %autosetup -n PrismLauncher-%{version}
 
-# Do not set RPATH
-sed -i "s|\$ORIGIN/||" CMakeLists.txt
-
-%conf
-%cmake \
-  -DLauncher_QT_VERSION_MAJOR="%{qt_version}" \
-  -DLauncher_BUILD_PLATFORM="%{build_platform}" \
-  %if 0%{?fedora} > 41
-  -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
-  %endif
-  %if "%{msa_id}" != "default"
-  -DLauncher_MSA_CLIENT_ID="%{msa_id}" \
-  %endif
-  %if "%{curseforge_key}" != "default"
-  -DLauncher_CURSEFORGE_API_KEY="%{curseforge_key}" \
-  %endif
-  -DBUILD_TESTING=OFF \
-%if 0%{?fedora} > 43
-  -DCMAKE_CXX_FLAGS="$CXXFLAGS -Wno-error=sfinae-incomplete"
-%endif
+# Fedora's javac no longer supports the Java 7 target.
+sed -i 's/-target 7 -source 7/--release 8/' libraries/{launcher,javacheck}/CMakeLists.txt
 
 %build
+%if 0%{?fedora} > 43
+export CXXFLAGS="%{build_cxxflags} -Wno-error=sfinae-incomplete"
+%endif
+%cmake \
+    -DLauncher_BUILD_PLATFORM=fedora-copr \
+    -DLauncher_ENABLE_JAVA_DOWNLOADER=ON \
+    -DCMAKE_SKIP_INSTALL_RPATH=ON \
+    -DBUILD_TESTING=OFF
 %cmake_build
-
 
 %install
 %cmake_install
-%terra_appstream
+# The upstream template registers the same URL scheme twice.
+sed -i "s|x-scheme-handler/prismlauncher;x-scheme-handler/prismlauncher;|x-scheme-handler/prismlauncher;|" \
+    %{buildroot}%{_datadir}/applications/%{appid}.desktop
 
 %check
-%ctest
-
+desktop-file-validate %{buildroot}%{_datadir}/applications/%{appid}.desktop
+appstream-util validate-relax --nonet %{buildroot}%{_datadir}/metainfo/%{appid}.metainfo.xml
 
 %files
 %doc README.md
 %license LICENSE COPYING.md
-%dir %{_datadir}/%{nice_name}
-%{_bindir}/prismlauncher
-%{_datadir}/%{nice_name}/NewLaunch.jar
-%{_datadir}/%{nice_name}/JavaCheck.jar
-%{_datadir}/%{nice_name}/qtlogging.ini
-%{_datadir}/%{nice_name}/NewLaunchLegacy.jar
-%{_appsdir}/org.prismlauncher.PrismLauncher.desktop
-%{_scalableiconsdir}/org.prismlauncher.PrismLauncher.svg
-%{_hicolordir}/256x256/apps/org.prismlauncher.PrismLauncher.png
-%{_datadir}/mime/packages/org.prismlauncher.PrismLauncher.xml
-%{_datadir}/qlogging-categories%{qt_version}/prismlauncher.categories
+%{_bindir}/%{name}
+%{_datadir}/PrismLauncher/
+%{_datadir}/applications/%{appid}.desktop
+%{_datadir}/icons/hicolor/scalable/apps/%{appid}.svg
+%{_datadir}/icons/hicolor/256x256/apps/%{appid}.png
+%{_datadir}/mime/packages/%{appid}.xml
+%{_datadir}/qlogging-categories6/prismlauncher.categories
 %{_mandir}/man?/prismlauncher.*
-%{_metainfodir}/org.prismlauncher.PrismLauncher.metainfo.xml
-
+%{_datadir}/metainfo/%{appid}.metainfo.xml
 
 %changelog
 %autochangelog
