@@ -86,6 +86,10 @@ appstreamcli validate --no-net \
 %{_datadir}/icons/hicolor/scalable/apps/%{appid}.svg
 %{_datadir}/mime/packages/%{appid}.xml
 %{_datadir}/thumbnailers/%{appid}.thumbnailer
+%{_datadir}/bash-completion/completions/%{name}-cli
+%{_datadir}/fish/vendor_completions.d/%{name}-cli.fish
+%{_datadir}/zsh/site-functions/_%{name}-cli
+%{_mandir}/man1/%{name}-cli*.1*
 
 %changelog
 %autochangelog
