@@ -1,6 +1,6 @@
 # Pins are refreshed by scripts/update-moonlight-git.sh.
-%global commit f3321600e7f884c9e1f362d02ba4c837e2b9eaa1
-%global git_date 20261219T193241Z
+%global commit 55b2e2e8f5c73b51aef77300d597e205bddaceda
+%global git_date 20261221T061440Z
 %global base_version 6.2.0
 # Submodules, recursively: GitHub archives don't include them.
 %global common_c_commit 97dd7dd7e84e733e4e8e618ccaef98a501f8e96c
