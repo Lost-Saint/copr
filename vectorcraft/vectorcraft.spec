@@ -84,6 +84,7 @@ appstreamcli validate --no-net \
 %endif
 %{_bindir}/%{name}
 %{_bindir}/%{name}-cli
+%{_datadir}/%{name}/
 %{_datadir}/applications/%{appid}.desktop
 %{_metainfodir}/%{appid}.metainfo.xml
 %{_datadir}/icons/hicolor/*/apps/%{appid}.png
