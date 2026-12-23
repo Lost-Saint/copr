@@ -1,5 +1,5 @@
 Name:           zed-lost-saint
-Version:        1.33.0
+Version:        1.35.0
 Release:        1%{?dist}
 Summary:        Feature-enhanced fork of the Zed code editor
 
