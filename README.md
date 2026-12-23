@@ -16,6 +16,7 @@ A collection of Fedora COPR repositories for apps that aren't in the official Fe
 | [effectcraft](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/) | Motion graphics and visual effects app | `dnf copr enable myriad-sun/lazarus` |
 | [filmcraft](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/) | Video editor | `dnf copr enable myriad-sun/lazarus` |
 | [ghostty](https://copr.fedorainfracloud.org/coprs/myriad-sun/ghostty/) | Fast, feature-rich terminal emulator | `dnf copr enable myriad-sun/ghostty` |
+| [godot](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/package/godot/) | Game engine and editor for 2D and 3D games | `dnf copr enable myriad-sun/lazarus` |
 | [lightcraft](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/) | Photo library and RAW developer | `dnf copr enable myriad-sun/lazarus` |
 | [lutris-git](https://copr.fedorainfracloud.org/coprs/myriad-sun/lutris-git/) | Latest git builds of the Lutris game manager | `dnf copr enable myriad-sun/lutris-git` |
 | [pdfcraft](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/) | PDF workbench | `dnf copr enable myriad-sun/lazarus` |

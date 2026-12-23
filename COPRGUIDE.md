@@ -30,6 +30,7 @@ sudo dnf install <package-name> --refresh
 | `effectcraft`         | Motion graphics and visual effects app         | `x86_64`, `aarch64`                                  |
 | `filmcraft`           | Video editor                                  | `x86_64`, `aarch64`                                  |
 | `ghostty`             | Fast, feature-rich terminal emulator          |                                                      |
+| `godot`               | Game engine and editor for 2D and 3D games    | `x86_64`, `aarch64`                                  |
 | `kew`                 | Terminal music player                         |                                                      |
 | `lightcraft`          | Photo library and RAW developer                | `x86_64`, `aarch64`                                  |
 | `lutris`              | Game manager built from the `lutris-git` spec | Install package name is `lutris`                     |
