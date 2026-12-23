@@ -15,6 +15,7 @@ mkdir -p \
     "$test_dir/repo/godot" \
     "$test_dir/repo/helium" \
     "$test_dir/repo/herdr" \
+    "$test_dir/repo/prismlauncher" \
     "$test_dir/repo/zed" \
     "$test_dir/repo/zed-lost-saint" \
     "$test_dir/repo/zen-browser"
@@ -30,6 +31,7 @@ case "$2" in
     repos/godotengine/godot/releases/latest) echo 4.8.1-stable ;;
     repos/imputnet/helium-linux/releases/latest) echo 0.17.0.1 ;;
     repos/herdrdev/herdr/releases/latest) echo v0.9.0 ;;
+    repos/PrismLauncher/PrismLauncher/releases/latest) echo 12.0.1 ;;
     repos/storytold/*craft/releases/latest) echo v0.2.0 ;;
     repos/zed-industries/zed/releases/latest) echo v1.19.2 ;;
     repos/Lost-Saint/zed/releases/latest) echo v1.18.0 ;;
@@ -75,10 +77,11 @@ make_spec ghostty/ghostty.spec 1.0.0
 make_spec godot/godot.spec 4.8
 make_spec helium/helium.spec 0.1.0
 make_spec herdr/herdr.spec 0.1.0
-for package in designcraft effectcraft filmcraft lightcraft pdfcraft photocraft vectorcraft; do
+for package in designcraft effectcraft filmcraft lightcraft pdfcraft photocraft vectorcraft wordcraft; do
     mkdir -p "$test_dir/repo/$package"
     make_spec "$package/$package.spec" 0.1.0
 done
+make_spec prismlauncher/prismlauncher.spec 12.0.0
 make_spec zed/zed.spec 1.0.0
 make_spec zed/zed-aarch64.spec 1.0.0
 make_spec zed-lost-saint/zed-lost-saint.spec 1.18.0
@@ -101,9 +104,10 @@ check_version ghostty/ghostty.spec 1.3.1
 check_version godot/godot.spec 4.8.1
 check_version helium/helium.spec 0.17.0.1
 check_version herdr/herdr.spec 0.9.0
-for package in designcraft effectcraft filmcraft lightcraft pdfcraft photocraft vectorcraft; do
+for package in designcraft effectcraft filmcraft lightcraft pdfcraft photocraft vectorcraft wordcraft; do
     check_version "$package/$package.spec" 0.2.0
 done
+check_version prismlauncher/prismlauncher.spec 12.0.1
 check_version zed/zed.spec 1.19.2
 check_version zed/zed-aarch64.spec 1.19.2
 check_version zed-lost-saint/zed-lost-saint.spec 1.18.0

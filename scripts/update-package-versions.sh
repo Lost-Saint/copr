@@ -44,7 +44,7 @@ update() {
         ardia) specs=(ardia/ardia.spec) ;;
         ardia-nightly) specs=(ardia/ardia-nightly.spec) ;;
         cava) specs=(cava/cava.spec) ;;
-        designcraft|effectcraft|filmcraft|lightcraft|pdfcraft|photocraft|vectorcraft)
+        designcraft|effectcraft|filmcraft|lightcraft|pdfcraft|photocraft|vectorcraft|wordcraft)
             specs=("$package/$package.spec")
             ;;
         easyeffects) specs=(easyeffects/easyeffects.spec) ;;
@@ -53,6 +53,7 @@ update() {
         godot) specs=(godot/godot.spec) ;;
         helium) specs=(helium/helium.spec) ;;
         herdr) specs=(herdr/herdr.spec) ;;
+        prismlauncher) specs=(prismlauncher/prismlauncher.spec) ;;
         zed) specs=(zed/zed.spec zed/zed-aarch64.spec) ;;
         zed-lost-saint) specs=(zed-lost-saint/zed-lost-saint.spec) ;;
         zen-browser) specs=(zen-browser/zen-browser.spec zen-browser/zen-browser-aarch64.spec) ;;
@@ -128,7 +129,9 @@ update herdr "$(github_release herdrdev/herdr)"
 update lightcraft "$(github_release storytold/lightcraft)"
 update pdfcraft "$(github_release storytold/pdfcraft)"
 update photocraft "$(github_release storytold/photocraft)"
+update prismlauncher "$(github_release PrismLauncher/PrismLauncher)"
 update vectorcraft "$(github_release storytold/vectorcraft)"
+update wordcraft "$(github_release storytold/wordcraft)"
 update zed "$(github_release zed-industries/zed)"
 update zed-lost-saint "$(github_release Lost-Saint/zed)"
 update zen-browser "$(github_release zen-browser/desktop)"
