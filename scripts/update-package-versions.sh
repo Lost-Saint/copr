@@ -16,6 +16,19 @@ github_tag() {
         tail -n 1
 }
 
+# Newest nightly whose Linux archives are already uploaded for both architectures,
+# as an RPM version (0.2.53-nightly.9 -> 0.2.53~nightly.9).
+ardia_nightly() {
+    gh api "repos/ardia-browser/ardia/releases?per_page=100" --jq '
+        .[] | select(.draft | not) | .tag_name as $tag |
+        select($tag | test("^v[0-9.]+-nightly[.][0-9]+$")) |
+        select([.assets[].name | select(test("-linux-(x64|arm64)[.]tar[.]xz$"))] | length == 2) |
+        $tag' |
+        sed 's/^v//; s/-/~/' |
+        sort -V |
+        tail -n 1
+}
+
 update() {
     local package=$1 version=$2 suffix=${3:-}
     local current newest spec current_suffix
@@ -28,6 +41,8 @@ update() {
 
     case $package in
         android-studio) specs=(android-studio/android-studio.spec) ;;
+        ardia) specs=(ardia/ardia.spec) ;;
+        ardia-nightly) specs=(ardia/ardia-nightly.spec) ;;
         cava) specs=(cava/cava.spec) ;;
         designcraft|effectcraft|filmcraft|lightcraft|pdfcraft|photocraft|vectorcraft)
             specs=("$package/$package.spec")
@@ -89,6 +104,14 @@ studio_version=$(sed -E 's|.*/ide-zips/([^/]+)/.*|\1|' <<< "$studio_url")
 studio_suffix=$(sed -E 's|.*/android-studio-(.*)-linux\.tar\.gz|\1|' <<< "$studio_url")
 
 update android-studio "$studio_version" "$studio_suffix"
+update ardia "$(github_release ardia-browser/ardia)"
+ardia_nightly_version=$(ardia_nightly)
+if [[ -n $ardia_nightly_version ]]; then
+    update ardia-nightly "$ardia_nightly_version"
+else
+    # Engine releases can push every nightly off the first page.
+    echo "::notice::No recent Ardia nightly found"
+fi
 update cava "$(github_release karlstav/cava)"
 update designcraft "$(github_release storytold/designcraft)"
 update easyeffects "$(github_tag wwmm/easyeffects)"

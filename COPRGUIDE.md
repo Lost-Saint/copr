@@ -23,6 +23,8 @@ sudo dnf install <package-name> --refresh
 | Package               | What it is                                    | Notes                                                |
 | --------------------- | --------------------------------------------- | ---------------------------------------------------- |
 | `android-studio`      | Google's official IDE for Android development | `x86_64`                                             |
+| `ardia`               | Chromium-based browser with a tab sidebar     | `x86_64`, `aarch64`                                  |
+| `ardia-nightly`       | Nightly builds of Ardia                       | `x86_64`, `aarch64`; conflicts with `ardia`          |
 | `cava`                | Terminal audio visualizer                     |                                                      |
 | `designcraft`         | Page layout and publishing app                 | `x86_64`, `aarch64`                                  |
 | `easyeffects`         | Audio effects and equalizer for PipeWire      |                                                      |

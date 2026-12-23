@@ -10,6 +10,8 @@ A collection of Fedora COPR repositories for apps that aren't in the official Fe
 | Package | Description | Install |
 |---------|-------------|---------|
 | [android-studio](https://copr.fedorainfracloud.org/coprs/myriad-sun/android-studio/) | Google's official IDE for Android development | `dnf copr enable myriad-sun/android-studio` |
+| [ardia](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/package/ardia/) | Chromium-based browser with a tab sidebar | `dnf copr enable myriad-sun/lazarus` |
+| [ardia-nightly](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/package/ardia-nightly/) | Chromium-based browser with a tab sidebar (nightly builds) | `dnf copr enable myriad-sun/lazarus` |
 | [designcraft](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/) | Page layout and publishing app | `dnf copr enable myriad-sun/lazarus` |
 | [easyeffects](https://copr.fedorainfracloud.org/coprs/myriad-sun/easyeffects/) | Audio effects and equalizer for PipeWire | `dnf copr enable myriad-sun/easyeffects` |
 | [eden](https://copr.fedorainfracloud.org/coprs/myriad-sun/lazarus/package/eden/) | Nintendo Switch emulator | `dnf copr enable myriad-sun/lazarus` |

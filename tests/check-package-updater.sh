@@ -7,6 +7,7 @@ trap 'rm -rf "$test_dir"' EXIT
 mkdir -p \
     "$test_dir/bin" \
     "$test_dir/repo/android-studio" \
+    "$test_dir/repo/ardia" \
     "$test_dir/repo/cava" \
     "$test_dir/repo/easyeffects" \
     "$test_dir/repo/eden" \
@@ -21,6 +22,8 @@ mkdir -p \
 cat > "$test_dir/bin/gh" <<'EOF'
 #!/bin/sh
 case "$2" in
+    repos/ardia-browser/ardia/releases/latest) echo v0.2.52 ;;
+    'repos/ardia-browser/ardia/releases?per_page=100') printf '%s\n' v0.2.53-nightly.9 v0.2.53-nightly.10 ;;
     repos/karlstav/cava/releases/latest) echo v1.0.0 ;;
     'repos/wwmm/easyeffects/tags?per_page=100') printf '%s\n' v8.2.8 v8.2.9 ;;
     'repos/ghostty-org/ghostty/tags?per_page=100') printf '%s\n' v1.3.0 v1.3.1 ;;
@@ -63,6 +66,8 @@ Version:        2026.1.4.7
 Release:        7%{?dist}
 EOF
 
+make_spec ardia/ardia.spec 0.1.0
+make_spec ardia/ardia-nightly.spec 0.2.53~nightly.8
 make_spec cava/cava.spec 0.1.0
 make_spec easyeffects/easyeffects.spec 8.0.0
 make_spec eden/eden.spec 0.1.0
@@ -87,6 +92,8 @@ check_version() {
 }
 
 check_version android-studio/android-studio.spec 2026.1.4.7
+check_version ardia/ardia.spec 0.2.52
+check_version ardia/ardia-nightly.spec 0.2.53~nightly.10
 check_version cava/cava.spec 1.0.0
 check_version easyeffects/easyeffects.spec 8.2.9
 check_version eden/eden.spec 0.2.1
