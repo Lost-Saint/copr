@@ -35,6 +35,7 @@ update() {
         easyeffects) specs=(easyeffects/easyeffects.spec) ;;
         eden) specs=(eden/eden.spec) ;;
         ghostty) specs=(ghostty/ghostty.spec) ;;
+        godot) specs=(godot/godot.spec) ;;
         helium) specs=(helium/helium.spec) ;;
         herdr) specs=(herdr/herdr.spec) ;;
         zed) specs=(zed/zed.spec zed/zed-aarch64.spec) ;;
@@ -97,6 +98,8 @@ update eden "$(curl --retry 3 -fsSL \
 update effectcraft "$(github_release storytold/effectcraft)"
 update filmcraft "$(github_release storytold/filmcraft)"
 update ghostty "$(github_tag ghostty-org/ghostty)"
+godot_version=$(github_release godotengine/godot)
+update godot "${godot_version%-stable}"
 update helium "$(github_release imputnet/helium-linux)"
 update herdr "$(github_release herdrdev/herdr)"
 update lightcraft "$(github_release storytold/lightcraft)"
