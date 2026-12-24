@@ -16,7 +16,7 @@
 %global __requires_exclude ^libwayland-client\\.so\\.0.*$
 
 Name:           ardia
-Version:        0.2.52
+Version:        0.2.53
 Release:        1%{?dist}
 Summary:        Chromium-based web browser with a tab sidebar
 

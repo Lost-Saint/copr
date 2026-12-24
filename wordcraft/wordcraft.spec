@@ -1,7 +1,7 @@
 %global debug_package %{nil}
 
 Name:           wordcraft
-Version:        0.20.2
+Version:        0.22.0
 Release:        1%{?dist}
 Summary:        Native word processor
 
