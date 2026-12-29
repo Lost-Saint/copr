@@ -1,6 +1,6 @@
-%global commit 2a31ffb518e9db3075956320349c004832ec0206
+%global commit 1e69cc044cb0b1b38b85866345899c7ca222e73a
 %global shortcommit %(c=%{commit}; echo ${c:0:7})
-%global git_date 20261227T202020Z
+%global git_date 20261229T141247Z
 %global tag v0.5.23
 %global clean_tag %(echo %{tag} | sed 's/^v//')
 
