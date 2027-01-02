@@ -14,7 +14,7 @@
 %global __requires_exclude ^libwayland-client\\.so\\.0.*$
 
 Name:           ardia-nightly
-Version:        0.2.54~nightly.2
+Version:        0.2.54~nightly.3
 Release:        1%{?dist}
 Summary:        Chromium-based web browser with a tab sidebar (nightly)
 
